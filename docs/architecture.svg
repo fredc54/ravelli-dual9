@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" width="1100" height="390" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+  <rect width="1100" height="390" fill="#ffffff"/>
+  <text x="550" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Comment ça marche</text>
+  <g fill="#f3f3f3" stroke="#222" stroke-width="2">
+    <rect x="20" y="70" width="170" height="110" rx="8"/>
+    <rect x="260" y="70" width="170" height="110" rx="8"/>
+    <rect x="500" y="70" width="170" height="110" rx="8"/>
+    <rect x="740" y="70" width="110" height="110" rx="8"/>
+    <rect x="880" y="70" width="170" height="110" rx="8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="105" y="105" font-weight="bold">Poêle Ravelli</text><text x="105" y="127">Dual 9</text><text x="105" y="150">carte électronique</text>
+    <text x="345" y="105" font-weight="bold">Module radio</text><text x="345" y="127">AUR.EL 868 MHz</text><text x="345" y="150">+ ESP32</text>
+    <text x="585" y="105" font-weight="bold">Courtier MQTT</text><text x="585" y="127">(Mosquitto)</text><text x="585" y="150">sur le réseau local</text>
+    <text x="795" y="112" font-weight="bold">Home</text><text x="795" y="134" font-weight="bold">Assistant</text>
+    <text x="965" y="112" font-weight="bold">Toi</text><text x="965" y="134">téléphone,</text><text x="965" y="154">tableau de bord</text>
+  </g>
+  <g stroke="#222" stroke-width="2.5" fill="none">
+    <line x1="190" y1="125" x2="260" y2="125"/><line x1="430" y1="125" x2="500" y2="125"/><line x1="670" y1="125" x2="740" y2="125"/><line x1="850" y1="125" x2="880" y2="125"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-size="13">
+    <text x="225" y="112">radio</text><text x="225" y="146">868 MHz</text>
+    <text x="465" y="112">Wi-Fi</text><text x="465" y="146">MQTT</text>
+    <text x="705" y="112">MQTT</text>
+  </g>
+  <!-- télécommande -->
+  <rect x="20" y="230" width="170" height="80" rx="8" fill="#f3f3f3" stroke="#222" stroke-width="2"/>
+  <text x="105" y="256" text-anchor="middle" font-weight="bold" fill="#222">Télécommande</text>
+  <text x="105" y="276" text-anchor="middle" font-weight="bold" fill="#222">Touch</text>
+  <text x="105" y="298" text-anchor="middle" fill="#222">reste le thermostat</text>
+  <line x1="105" y1="230" x2="105" y2="180" stroke="#222" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M190 280 L345 280 L345 180" stroke="#222" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+  <text x="205" y="244" fill="#222" font-size="13">le module écoute</text>
+  <text x="205" y="262" fill="#222" font-size="13">ses échanges</text>
+  <text x="550" y="350" text-anchor="middle" fill="#222" font-size="14">Le module lit l'état du poêle, envoie les commandes (marche, consigne, puissance, chronos)</text>
+  <text x="550" y="372" text-anchor="middle" fill="#222" font-size="14">et publie tout en découverte automatique : aucune configuration côté Home Assistant.</text>
+</svg>

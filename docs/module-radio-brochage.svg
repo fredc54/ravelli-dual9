@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+<rect width="900" height="600" fill="#ffffff"/>
+<text x="450" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Brochage du module AUR.EL RTX-868-869-FSK</text>
+<text x="450" y="58" text-anchor="middle" fill="#222">Dessin simplifié, refait d'après la fiche du fabricant (pas à l'échelle)</text>
+<rect x="190" y="130" width="220" height="254" fill="#f3f3f3" stroke="#222" stroke-width="2"/>
+<rect x="200" y="140" width="200" height="90" fill="#ffffff" stroke="#222" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="300.0" y="190" text-anchor="middle" fill="#222">antenne intégrée</text>
+<text x="300.0" y="320" text-anchor="middle" fill="#222">22 × 25,4 mm</text>
+<rect x="182" y="244" width="16" height="12" fill="#222"/><line x1="182" y1="250" x2="150" y2="250" stroke="#222" stroke-width="2"/>
+<text x="142" y="255" text-anchor="end" fill="#222"><tspan font-weight="bold">1</tspan>  GND</text>
+<rect x="182" y="294.8" width="16" height="12" fill="#222"/><line x1="182" y1="300.8" x2="150" y2="300.8" stroke="#222" stroke-width="2"/>
+<text x="142" y="305.8" text-anchor="end" fill="#222"><tspan font-weight="bold">2</tspan>  GND</text>
+<rect x="182" y="371" width="16" height="12" fill="#222"/><line x1="182" y1="377" x2="150" y2="377" stroke="#222" stroke-width="2"/>
+<text x="142" y="382" text-anchor="end" fill="#222"><tspan font-weight="bold">3</tspan>  GND</text>
+<rect x="219" y="376" width="12" height="16" fill="#222"/><line x1="225" y1="392" x2="225" y2="414" stroke="#222" stroke-width="2"/>
+<rect x="270" y="376" width="12" height="16" fill="#c00000"/><line x1="276" y1="392" x2="276" y2="414" stroke="#c00000" stroke-width="2"/>
+<rect x="321" y="376" width="12" height="16" fill="#c00000"/><line x1="327" y1="392" x2="327" y2="414" stroke="#c00000" stroke-width="2"/>
+<rect x="371" y="376" width="12" height="16" fill="#222"/><line x1="377" y1="392" x2="377" y2="414" stroke="#222" stroke-width="2"/>
+<rect x="402" y="244.0" width="16" height="12" fill="#222"/><line x1="418" y1="250.0" x2="450" y2="250.0" stroke="#222" stroke-width="2"/>
+<text x="458" y="255.0" fill="#222"><tspan font-weight="bold">13</tspan>  GND</text>
+<rect x="402" y="269.4" width="16" height="12" fill="#0050b0"/><line x1="418" y1="275.4" x2="450" y2="275.4" stroke="#0050b0" stroke-width="2"/>
+<text x="458" y="280.4" fill="#222"><tspan font-weight="bold">12</tspan>  TX/RX : bas = réception, haut = émission</text>
+<rect x="402" y="294.8" width="16" height="12" fill="#c00000"/><line x1="418" y1="300.8" x2="450" y2="300.8" stroke="#c00000" stroke-width="2"/>
+<text x="458" y="305.8" fill="#222"><tspan font-weight="bold">11</tspan>  ENABLE : haut = actif, bas = veille</text>
+<rect x="402" y="320.2" width="16" height="12" fill="#0050b0"/><line x1="418" y1="326.2" x2="450" y2="326.2" stroke="#0050b0" stroke-width="2"/>
+<text x="458" y="331.2" fill="#222"><tspan font-weight="bold">10</tspan>  RX DATA : données reçues (sortie)</text>
+<rect x="402" y="345.6" width="16" height="12" fill="#0050b0"/><line x1="418" y1="351.6" x2="450" y2="351.6" stroke="#0050b0" stroke-width="2"/>
+<text x="458" y="356.6" fill="#222"><tspan font-weight="bold">9</tspan>  TX DATA : données à émettre (entrée)</text>
+<rect x="402" y="371.0" width="16" height="12" fill="#222"/><line x1="418" y1="377.0" x2="450" y2="377.0" stroke="#222" stroke-width="2"/>
+<text x="458" y="382.0" fill="#222"><tspan font-weight="bold">8</tspan>  GND</text>
+<text x="225" y="430" text-anchor="middle" font-weight="bold" fill="#222">4</text>
+<text x="276" y="430" text-anchor="middle" font-weight="bold" fill="#222">5</text>
+<text x="327" y="430" text-anchor="middle" font-weight="bold" fill="#222">6</text>
+<text x="377" y="430" text-anchor="middle" font-weight="bold" fill="#222">7</text>
+<text x="190" y="456" fill="#222"><tspan font-weight="bold">4</tspan> GND  ·  <tspan font-weight="bold">5</tspan> +Vcc (2,1 à 3,6 V)  ·  <tspan font-weight="bold">6</tspan> CN/SEL (canal)  ·  <tspan font-weight="bold">7</tspan> RSSI (non implémenté)</text>
+<text x="190" y="479" fill="#222">Canal : broche 6 non connectée = 868,3 MHz ; au niveau haut = 869,85 MHz.</text>
+<text x="450" y="580" text-anchor="middle" fill="#222">Rouge : alimentation et niveaux hauts   ·   Bleu : signaux   ·   Noir : masse ou non utilisé</text>
+</svg>

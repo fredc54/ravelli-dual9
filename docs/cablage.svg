@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">
+  <rect width="1000" height="540" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Câblage ESP32 ↔ module radio AUR.EL RTX-868-869-FSK</text>
+  <text x="500" y="58" text-anchor="middle" fill="#222">Tout en 3,3 V : aucun adaptateur de niveau entre l'ESP32 et le module</text>
+
+  <!-- ESP32 -->
+  <rect x="60" y="80" width="210" height="400" rx="8" fill="#f3f3f3" stroke="#222" stroke-width="2"/>
+  <text x="165" y="108" text-anchor="middle" font-weight="bold" fill="#222">ESP32 (DevKit VROOM)</text>
+  <text x="165" y="128" text-anchor="middle" fill="#222">alimenté en micro USB</text>
+
+  <!-- module -->
+  <rect x="620" y="80" width="360" height="400" rx="8" fill="#f3f3f3" stroke="#222" stroke-width="2"/>
+  <text x="800" y="108" text-anchor="middle" font-weight="bold" fill="#222">Module radio AUR.EL</text>
+  <text x="800" y="128" text-anchor="middle" fill="#222">RTX-868-869-FSK</text>
+
+  <!-- 3V3 -->
+  <g stroke="#c00000" stroke-width="3" fill="none">
+    <line x1="270" y1="170" x2="350" y2="170"/>
+    <line x1="350" y1="170" x2="350" y2="250"/>
+    <line x1="350" y1="170" x2="620" y2="170"/>
+    <line x1="350" y1="210" x2="620" y2="210"/>
+    <line x1="350" y1="250" x2="620" y2="250"/>
+  </g>
+  <circle cx="350" cy="170" r="5" fill="#c00000"/><circle cx="350" cy="210" r="5" fill="#c00000"/>
+  <!-- signaux -->
+  <g stroke="#0050b0" stroke-width="3" fill="none">
+    <line x1="270" y1="320" x2="620" y2="320"/>
+    <line x1="270" y1="360" x2="620" y2="360"/>
+    <line x1="270" y1="400" x2="620" y2="400"/>
+  </g>
+  <!-- masse -->
+  <line x1="270" y1="450" x2="620" y2="450" stroke="#222" stroke-width="3"/>
+
+  <g fill="#222">
+    <text x="258" y="165" text-anchor="end">3V3</text>
+    <text x="258" y="315" text-anchor="end">GPIO 16 (TX)</text>
+    <text x="258" y="355" text-anchor="end">GPIO 17 (RX)</text>
+    <text x="258" y="395" text-anchor="end">GPIO 4</text>
+    <text x="258" y="445" text-anchor="end">GND</text>
+
+    <text x="634" y="165">broche 5  : alimentation (Vcc)</text>
+    <text x="634" y="205">broche 11 : ENABLE (actif)</text>
+    <text x="634" y="245">broche 6  : CN/SEL (canal)</text>
+    <text x="634" y="315">broche 9  : données à émettre</text>
+    <text x="634" y="355">broche 10 : données reçues</text>
+    <text x="634" y="395">broche 12 : TX/RX (direction)</text>
+    <text x="634" y="445">broche 8 (ou 13) : GND</text>
+  </g>
+
+  <text x="445" y="312" text-anchor="middle" fill="#222">TX → données à émettre</text>
+  <text x="445" y="352" text-anchor="middle" fill="#222">RX ← données reçues</text>
+  <text x="445" y="392" text-anchor="middle" fill="#222">haut = émission, bas = réception</text>
+
+  <text x="500" y="515" text-anchor="middle" fill="#222">Rouge : 3,3 V   ·   Bleu : signaux   ·   Noir : masse   ·   UART 4800 bauds, niveaux inversés</text>
+</svg>
