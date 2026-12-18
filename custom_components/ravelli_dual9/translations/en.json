@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ravelli Dual 9 stove",
+        "description": "The ESP32 module must be powered and connected to your MQTT broker. The base topic is the one set in the module's web page (default ravelli/dual9).",
+        "data": { "base_topic": "MQTT base topic" }
+      },
+      "confirm": {
+        "title": "Ravelli Dual 9 stove found",
+        "description": "The module publishes on \"{base_topic}\". Add the integration?"
+      }
+    },
+    "error": { "module_introuvable": "No module online on this MQTT topic. Check that it is powered and connected to the same broker." },
+    "abort": {
+      "single_instance_allowed": "Only one module is supported.",
+      "mqtt_indisponible": "The MQTT integration is not set up or not responding.",
+      "module_hors_ligne": "The module is offline."
+    }
+  },
+  "issues": {
+    "module_hors_ligne": {
+      "title": "Ravelli stove module offline",
+      "description": "The stove's ESP32 module is not responding (power, Wi-Fi or MQTT broker). Stove commands from Home Assistant do not work while it is offline; the Touch remote keeps working."
+    }
+  }
+}

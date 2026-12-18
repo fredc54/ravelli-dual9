@@ -48,6 +48,7 @@ Le détail pas à pas, avec le dépannage : **[docs/tutoriel.md](docs/tutoriel.m
 | Document | Contenu |
 |---|---|
 | [Tutoriel](docs/tutoriel.md) | du matériel au thermostat, pas à pas, avec dépannage |
+| [Home Assistant](docs/home-assistant.md) | intégration HACS, vue de tableau de bord complète, automatisations |
 | [Câblage](docs/cablage.md) | broches, niveaux, séquence d'émission radio ; [brochage du module](docs/module-radio-brochage.svg) |
 | [Sécurité](docs/securite.md) | points faibles connus et bonnes pratiques |
 | [Utilisation](docs/utilisation.md) | configuration, mise à jour par Wi-Fi, température ambiante |
@@ -65,7 +66,7 @@ Le module est écrit et testé pour le Dual 9. Le choix « Profil du poêle » d
 ## Feuille de route
 
 - [ ] Protéger la mise à jour par l'IDE (ArduinoOTA) et activer la protection de la page web dès le premier démarrage ([sécurité](docs/securite.md)).
-- [ ] **Intégration Home Assistant dédiée** (composant personnalisé, installable avec HACS) : configuration guidée avec détection du module sur le réseau, carte de tableau de bord, page d'aide aux alarmes, entité de mise à jour du programme. L'intégration actuelle par découverte MQTT fonctionne déjà sans.
+- [x] **Intégration Home Assistant** (composant personnalisé, installable avec HACS) : détection du module, configuration guidée, alerte « module hors ligne », et vue de tableau de bord complète ([guide](docs/home-assistant.md)). Beta : pas encore essayée dans une vraie installation Home Assistant.
 - [ ] Boîtier plus propre, avec fils maintenus.
 - [ ] Validation sur d'autres modèles Ravelli, grâce aux profils.
 - [ ] Version 1.0 quand tout aura été validé à 100 %.

@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Poêle Ravelli Dual 9",
+        "description": "Le module ESP32 doit être allumé et connecté à ton courtier MQTT. Le sujet de base est celui réglé dans la page du module (par défaut ravelli/dual9).",
+        "data": { "base_topic": "Sujet MQTT de base" }
+      },
+      "confirm": {
+        "title": "Poêle Ravelli Dual 9 détecté",
+        "description": "Le module publie sur « {base_topic} ». Ajouter l'intégration ?"
+      }
+    },
+    "error": { "module_introuvable": "Aucun module en ligne sur ce sujet MQTT. Vérifie qu'il est allumé et relié au même courtier." },
+    "abort": {
+      "single_instance_allowed": "Un seul module est géré.",
+      "mqtt_indisponible": "L'intégration MQTT n'est pas configurée ou ne répond pas.",
+      "module_hors_ligne": "Le module est hors ligne."
+    }
+  },
+  "issues": {
+    "module_hors_ligne": {
+      "title": "Module du poêle Ravelli hors ligne",
+      "description": "Le module ESP32 du poêle ne répond plus (alimentation, Wi-Fi ou courtier MQTT). Les commandes du poêle depuis Home Assistant ne fonctionnent pas tant qu'il est hors ligne ; la télécommande Touch, elle, continue de fonctionner."
+    }
+  }
+}

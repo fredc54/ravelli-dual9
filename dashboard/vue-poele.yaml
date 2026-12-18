@@ -1,0 +1,268 @@
+# Vue « Poêle Ravelli Dual 9 » : toutes les entités du module, regroupées par thème.
+# Utilisation : tableau de bord → ⋮ → Modifier → ⋮ → Éditeur de configuration brut → ajouter ce bloc à la liste « views: ».
+# Les identifiants d'entités (sensor.poele_ravelli_dual_9_…) sont ceux que Home Assistant crée à partir du nom de l'appareil
+# et du nom de chaque entité. Si tu as renommé l'appareil ou une entité, adapte l'identifiant concerné.
+# Le bouton en haut ouvre la page web du module (http://ravelli-dual9.local/) ; remplace par son adresse IP si ton réseau ne résout pas les noms .local.
+# Profil « Complet » du module : 6 entités de plus (fumées, ventilation…) à ajouter à la main si tu les utilises.
+- title: Poêle
+  path: poele
+  icon: mdi:fireplace
+  cards:
+  - type: heading
+    heading: Poêle Ravelli Dual 9
+    icon: mdi:fireplace
+  - type: button
+    name: Ouvrir la page web du module ESP32
+    icon: mdi:open-in-new
+    show_name: true
+    show_icon: true
+    grid_options:
+      columns: full
+    tap_action:
+      action: url
+      url_path: http://ravelli-dual9.local/
+  - type: markdown
+    title: Alarmes du poêle
+    grid_options:
+      columns: full
+    content: |
+      {% set d = 'sensor.poele_ravelli_dual_9_derniere_alarme' %}
+      {% if is_state('binary_sensor.poele_ravelli_dual_9_alarme', 'on') %}
+      ## 🔴 {{ state_attr(d, 'libelle') }} (code {{ state_attr(d, 'code') }})
+      **Cause :** {{ state_attr(d, 'cause') or 'non précisée' }}
+
+      **À faire :** {{ state_attr(d, 'solution') or 'voir la notice' }}
+      {% else %}
+      ## 🟢 Aucune alarme
+      Dernière : {{ state_attr(d, 'libelle') }} (code {{ state_attr(d, 'code') }}), {{ (state_attr(d, 'historique') or [{}])[0].date }}
+      {% endif %}
+  - type: thermostat
+    entity: climate.poele_ravelli_dual_9
+  - type: entities
+    title: État
+    entities:
+      - entity: binary_sensor.poele_ravelli_dual_9_en_marche
+        name: "En marche"
+      - entity: sensor.poele_ravelli_dual_9_etat
+        name: "État"
+      - entity: sensor.poele_ravelli_dual_9_etat_alarme
+        name: "État alarme"
+      - entity: binary_sensor.poele_ravelli_dual_9_alarme
+        name: "Alarme"
+      - entity: sensor.poele_ravelli_dual_9_derniere_alarme
+        name: "Dernière alarme"
+      - entity: binary_sensor.poele_ravelli_dual_9_poele_repond
+        name: "Poêle répond"
+      - entity: sensor.poele_ravelli_dual_9_temperature_foyer
+        name: "Température foyer"
+      - entity: sensor.poele_ravelli_dual_9_temperature_carte_electronique
+        name: "Température carte électronique"
+      - entity: sensor.poele_ravelli_dual_9_vitesse_ventilateur
+        name: "Vitesse ventilateur"
+      - entity: sensor.poele_ravelli_dual_9_temperature_ambiante_telecommande
+        name: "Température ambiante (télécommande)"
+      - entity: number.poele_ravelli_dual_9_temperature_ambiante_envoyee
+        name: "Température ambiante envoyée"
+      - entity: binary_sensor.poele_ravelli_dual_9_temperature_ambiante_a_jour
+        name: "Température ambiante à jour"
+  - type: entities
+    title: Commandes
+    entities:
+      - entity: switch.poele_ravelli_dual_9_marche
+        name: "Marche"
+      - entity: number.poele_ravelli_dual_9_consigne
+        name: "Consigne"
+      - entity: number.poele_ravelli_dual_9_puissance_de_chauffe
+        name: "Puissance de chauffe"
+      - entity: switch.poele_ravelli_dual_9_chronothermostat
+        name: "Chronothermostat"
+      - entity: switch.poele_ravelli_dual_9_confort_climat
+        name: "Confort climat"
+      - entity: number.poele_ravelli_dual_9_retard_extinction_confort_min
+        name: "Retard extinction confort (min)"
+      - entity: number.poele_ravelli_dual_9_ecart_redemarrage_confort_degc
+        name: "Écart redémarrage confort (°C)"
+      - entity: number.poele_ravelli_dual_9_ajustement_de_la_mesure
+        name: "Ajustement de la mesure"
+      - entity: button.poele_ravelli_dual_9_chargement_vis_sans_fin
+        name: "Chargement vis sans fin"
+      - entity: button.poele_ravelli_dual_9_rafraichir_statut_consigne_et_puissance
+        name: "Rafraîchir statut, consigne et puissance"
+      - entity: button.poele_ravelli_dual_9_rafraichir_tout_trf_parametres_chronos
+        name: "Rafraîchir tout (TRF, paramètres, chronos…)"
+  - type: entities
+    title: Compteurs et vis sans fin
+    entities:
+      - entity: sensor.poele_ravelli_dual_9_heures_depuis_entretien
+        name: "Heures depuis entretien"
+      - entity: sensor.poele_ravelli_dual_9_heures_totales
+        name: "Heures totales"
+      - entity: sensor.poele_ravelli_dual_9_nombre_d_allumages
+        name: "Nombre d'allumages"
+      - entity: sensor.poele_ravelli_dual_9_duree_chargement_vis_sans_fin
+        name: "Durée chargement vis sans fin"
+      - entity: sensor.poele_ravelli_dual_9_duree_restante_vis_sans_fin
+        name: "Durée restante vis sans fin"
+      - entity: sensor.poele_ravelli_dual_9_horloge_du_poele
+        name: "Horloge du poêle"
+  - type: entities
+    title: Chrono 1
+    entities:
+      - entity: text.poele_ravelli_dual_9_chrono_1_debut_hh_mm
+        name: "Chrono 1 début (HH:MM)"
+      - entity: text.poele_ravelli_dual_9_chrono_1_fin_hh_mm
+        name: "Chrono 1 fin (HH:MM)"
+      - entity: text.poele_ravelli_dual_9_chrono_1_jours_1_lundi_7_dimanche
+        name: "Chrono 1 jours (1 = lundi … 7 = dimanche)"
+      - entity: number.poele_ravelli_dual_9_chrono_1_puissance
+        name: "Chrono 1 puissance"
+      - entity: number.poele_ravelli_dual_9_chrono_1_consigne
+        name: "Chrono 1 consigne"
+  - type: entities
+    title: Chrono 2
+    entities:
+      - entity: text.poele_ravelli_dual_9_chrono_2_debut_hh_mm
+        name: "Chrono 2 début (HH:MM)"
+      - entity: text.poele_ravelli_dual_9_chrono_2_fin_hh_mm
+        name: "Chrono 2 fin (HH:MM)"
+      - entity: text.poele_ravelli_dual_9_chrono_2_jours_1_lundi_7_dimanche
+        name: "Chrono 2 jours (1 = lundi … 7 = dimanche)"
+      - entity: number.poele_ravelli_dual_9_chrono_2_puissance
+        name: "Chrono 2 puissance"
+      - entity: number.poele_ravelli_dual_9_chrono_2_consigne
+        name: "Chrono 2 consigne"
+  - type: entities
+    title: Chrono 3
+    entities:
+      - entity: text.poele_ravelli_dual_9_chrono_3_debut_hh_mm
+        name: "Chrono 3 début (HH:MM)"
+      - entity: text.poele_ravelli_dual_9_chrono_3_fin_hh_mm
+        name: "Chrono 3 fin (HH:MM)"
+      - entity: text.poele_ravelli_dual_9_chrono_3_jours_1_lundi_7_dimanche
+        name: "Chrono 3 jours (1 = lundi … 7 = dimanche)"
+      - entity: number.poele_ravelli_dual_9_chrono_3_puissance
+        name: "Chrono 3 puissance"
+      - entity: number.poele_ravelli_dual_9_chrono_3_consigne
+        name: "Chrono 3 consigne"
+  - type: entities
+    title: Chrono 4
+    entities:
+      - entity: text.poele_ravelli_dual_9_chrono_4_debut_hh_mm
+        name: "Chrono 4 début (HH:MM)"
+      - entity: text.poele_ravelli_dual_9_chrono_4_fin_hh_mm
+        name: "Chrono 4 fin (HH:MM)"
+      - entity: text.poele_ravelli_dual_9_chrono_4_jours_1_lundi_7_dimanche
+        name: "Chrono 4 jours (1 = lundi … 7 = dimanche)"
+      - entity: number.poele_ravelli_dual_9_chrono_4_puissance
+        name: "Chrono 4 puissance"
+      - entity: number.poele_ravelli_dual_9_chrono_4_consigne
+        name: "Chrono 4 consigne"
+  - type: entities
+    title: Relire les alarmes
+    entities:
+      - entity: button.poele_ravelli_dual_9_relire_les_alarmes
+        name: "Relire les alarmes"
+  - type: entities
+    title: Module ESP32
+    entities:
+      - entity: sensor.poele_ravelli_dual_9_firmware_carte
+        name: "Firmware carte"
+      - entity: sensor.poele_ravelli_dual_9_modele
+        name: "Modèle"
+      - entity: sensor.poele_ravelli_dual_9_version_du_module_esp32
+        name: "Version du module ESP32"
+      - entity: sensor.poele_ravelli_dual_9_wi_fi
+        name: "Wi-Fi"
+      - entity: sensor.poele_ravelli_dual_9_demarre_depuis
+        name: "Démarré depuis"
+      - entity: sensor.poele_ravelli_dual_9_mode_d_emission_radio
+        name: "Mode d'émission radio"
+      - entity: sensor.poele_ravelli_dual_9_code_d_etat
+        name: "Code d'état"
+  - type: entities
+    title: Liaison radio avec le poêle
+    entities:
+      - entity: sensor.poele_ravelli_dual_9_bus_requetes_emises
+        name: "Bus : requêtes émises"
+      - entity: sensor.poele_ravelli_dual_9_bus_reponses_recues
+        name: "Bus : réponses reçues"
+      - entity: sensor.poele_ravelli_dual_9_bus_taux_de_reussite_des_requetes
+        name: "Bus : taux de réussite des requêtes"
+      - entity: sensor.poele_ravelli_dual_9_bus_delai_de_reponse_moyen
+        name: "Bus : délai de réponse moyen"
+      - entity: sensor.poele_ravelli_dual_9_bus_reprises
+        name: "Bus : reprises"
+      - entity: sensor.poele_ravelli_dual_9_bus_sans_reponse
+        name: "Bus : sans réponse"
+      - entity: sensor.poele_ravelli_dual_9_bus_requetes_abandonnees_erreurs
+        name: "Bus : requêtes abandonnées (erreurs)"
+      - entity: sensor.poele_ravelli_dual_9_bus_trames_spontanees_du_poele
+        name: "Bus : trames spontanées du poêle"
+      - entity: sensor.poele_ravelli_dual_9_bus_trames_de_la_telecommande_vues
+        name: "Bus : trames de la télécommande vues"
+      - entity: sensor.poele_ravelli_dual_9_bus_trames_inconnues
+        name: "Bus : trames inconnues"
+      - entity: sensor.poele_ravelli_dual_9_bus_trames_inconnues_rejetees_en_tete_radio
+        name: "Bus : trames inconnues rejetées (en-tête radio)"
+      - entity: sensor.poele_ravelli_dual_9_bus_octets_hors_trame
+        name: "Bus : octets hors trame"
+      - entity: sensor.poele_ravelli_dual_9_trames_inconnues_memorisees
+        name: "Trames inconnues mémorisées"
+      - entity: sensor.poele_ravelli_dual_9_bus_derniers_envois_par_type_de_trame
+        name: "Bus : derniers envois par type de trame"
+      - entity: button.poele_ravelli_dual_9_bascule_marche_arret_forcee
+        name: "Bascule marche/arrêt forcée"
+  - type: entities
+    title: Paramètres lus dans le poêle (avancé)
+    entities:
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x00_trf1
+        name: "Paramètre 0x00 TRF1"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x07_trf9
+        name: "Paramètre 0x07 TRF9"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x0d_trf15
+        name: "Paramètre 0x0D TRF15"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x15_trf23
+        name: "Paramètre 0x15 TRF23"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x17_trf25_rds
+        name: "Paramètre 0x17 TRF25 (RDS)"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x1d_trf31
+        name: "Paramètre 0x1D TRF31"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x23_trf36
+        name: "Paramètre 0x23 TRF36"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x26_trf39
+        name: "Paramètre 0x26 TRF39"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x5c_set_air_granules_granules
+        name: "Paramètre 0x5C set air/granulés : granulés"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x5d_set_air_granules_air
+        name: "Paramètre 0x5D set air/granulés : air"
+      - entity: sensor.poele_ravelli_dual_9_parametre_0x63_fin_menu_operateur_2
+        name: "Paramètre 0x63 fin menu opérateur 2"
+  - type: markdown
+    title: Trames inconnues (10 dernières)
+    grid_options:
+      columns: 12
+    content: |
+      {% set l = state_attr('sensor.poele_ravelli_dual_9_trames_inconnues_memorisees', 'trames') or [] %}
+      {% if l|length == 0 %}Aucune.{% endif %}
+      {% for t in l[:10] %}- **{{ t.origine }}** `{{ t.trame }}` ×{{ t.vue }}{% if t.spontanee %} (spontanée){% endif %}
+      {% endfor %}
+  - type: markdown
+    title: Historique et table des alarmes
+    grid_options:
+      columns: full
+    content: |
+      {% set d = 'sensor.poele_ravelli_dual_9_derniere_alarme' %}
+      {% set t = state_attr('sensor.poele_ravelli_dual_9_table_des_alarmes', 'alarmes') or [] %}
+      **Historique**
+
+      | Date | Code | Libellé | Cause | À faire |
+      |---|---|---|---|---|
+      {% for e in (state_attr(d, 'historique') or []) %}{% set m = t | selectattr('code', 'eq', e.code) | list | first | default({}) %}| {{ e.date }} | {{ e.code }} | {{ e.libelle }} | {{ m.cause or '' }} | {{ m.solution or '' }} |
+      {% endfor %}
+
+      **Table des alarmes (notice Ravelli Dual 9)**
+
+      | Code | Libellé | Cause | À faire |
+      |---|---|---|---|
+      {% for m in t %}| {{ m.code }} | {{ m.libelle }} | {{ m.cause }} | {{ m.solution }} |
+      {% endfor %}

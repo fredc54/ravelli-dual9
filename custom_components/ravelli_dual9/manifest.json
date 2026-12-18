@@ -1,0 +1,13 @@
+{
+  "domain": "ravelli_dual9",
+  "name": "Ravelli Dual 9",
+  "codeowners": ["@fredc54"],
+  "config_flow": true,
+  "dependencies": ["mqtt"],
+  "documentation": "https://github.com/fredc54/ravelli-dual9",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/fredc54/ravelli-dual9/issues",
+  "mqtt": ["ravelli/dual9/status"],
+  "version": "0.1.0"
+}
