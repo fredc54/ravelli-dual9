@@ -1,3 +1,6 @@
 firmware/ravelli-dual9/identifiants.h
 *.bin
 *.o
+
+__pycache__/
+*.pyc
